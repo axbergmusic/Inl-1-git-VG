@@ -1,0 +1,22 @@
+STEG
+1. Skapade ett repositroy med en main branch med en tom text fil (file.txt).
+2. Skapade två branches av main (feature1 och feature2).
+3. Uppdaterade feature1's file.txt med "Adding feature1 change".
+4. Uppdaterade feature2's file.txt med "Adding feature2 change".
+5. Switchade till main.
+6. Utförde git merge feature1 från main.
+7. Det blev konflikt, löste konflikten.
+8. Switchade till feature2.
+9. Utförde git rebase main.
+10. Det blev konflikt, löste konflikten, gjorde git rebase --continue.
+
+Slutresultatet är att main är mergad med feature1 och efter det har feature2 main's bas + feature2 som senaste commit.  
+
+Konflikt uppstår om samma fil har olika text i samma rad, både för git merge och git rebase. 
+Det problemet löses genom att öppna filen och välja vilket innehåll man vill använda. 
+Sedan gör man git add och en ny commit, eller git rebase --continue.
+
+Git merge används när man vill kunna se historik och kontext, speciellt i större projekt med många utvecklare.
+Det kan dokumentera när och hur branches integrerades, och på så sätt minskar risk för konflikter.
+Git rebase används när man vill ha en ren och linjär historik för t.e.x feature branches som ska integreras
+på ett snyggt sätt genom att ta bort extra merge commits.
